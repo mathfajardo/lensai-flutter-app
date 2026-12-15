@@ -26,7 +26,7 @@ class _CamposPageState extends State<CamposPage> {
           tween: Tween(end: _desenhos[_desenho]!),
           duration: const Duration(milliseconds: 500),
           builder: (context, largura, _) => ProgressiveLensView(
-            cena: Cena.paisagem,
+            cena: Cena.otica,
             largura: largura,
           ),
         ),

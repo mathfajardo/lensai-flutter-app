@@ -9,6 +9,22 @@ import '../widgets/demo_scaffold.dart';
 import '../widgets/lens.dart';
 import '../widgets/scenes.dart';
 
+const _luzesDaFoto = [
+  Offset(0.14, 0.14),
+  Offset(0.39, 0.17),
+  Offset(0.21, 0.43),
+  Offset(0.51, 0.46),
+  Offset(0.84, 0.38),
+  Offset(0.43, 0.62),
+  Offset(0.48, 0.61),
+  Offset(0.62, 0.65),
+  Offset(0.68, 0.64),
+];
+
+List<Offset> _luzes(Size size) => [
+  for (final p in _luzesDaFoto) pontoDaCena(Cena.cidadeNoite, p, size),
+];
+
 enum _Tratamento {
   antirreflexo('Antirreflexo'),
   luzAzul('Luz azul'),
@@ -135,7 +151,7 @@ class _DefeitoPainter extends CustomPainter {
         final raio = Paint()
           ..color = Colors.white.withValues(alpha: 0.4)
           ..strokeWidth = 2;
-        for (final l in CidadeNoitePainter.luzes(size)) {
+        for (final l in _luzes(size)) {
           final halo = size.height * 0.08;
           canvas.drawCircle(
             l,
@@ -162,7 +178,7 @@ class _DefeitoPainter extends CustomPainter {
           r,
           Paint()..color = const Color(0xFF2F6BFF).withValues(alpha: 0.22),
         );
-        for (final l in CidadeNoitePainter.luzes(size)) {
+        for (final l in _luzes(size)) {
           canvas.drawCircle(
             l,
             size.height * 0.05,

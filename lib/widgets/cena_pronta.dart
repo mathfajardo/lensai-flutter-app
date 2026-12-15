@@ -96,24 +96,22 @@ class _CenaProntaState extends State<CenaPronta> {
 }
 
 class ImagemView extends StatelessWidget {
-  const ImagemView(this.imagem, {super.key, this.filtro});
+  const ImagemView(this.imagem, {super.key});
 
   final ui.Image imagem;
-  final ColorFilter? filtro;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox.expand(
-      child: CustomPaint(painter: _ImagemPainter(imagem, filtro)),
+      child: CustomPaint(painter: _ImagemPainter(imagem)),
     );
   }
 }
 
 class _ImagemPainter extends CustomPainter {
-  const _ImagemPainter(this.imagem, this.filtro);
+  const _ImagemPainter(this.imagem);
 
   final ui.Image imagem;
-  final ColorFilter? filtro;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -121,13 +119,11 @@ class _ImagemPainter extends CustomPainter {
       imagem,
       Rect.fromLTWH(0, 0, imagem.width.toDouble(), imagem.height.toDouble()),
       Offset.zero & size,
-      Paint()
-        ..colorFilter = filtro
-        ..filterQuality = FilterQuality.low,
+      Paint()..filterQuality = FilterQuality.low,
     );
   }
 
   @override
   bool shouldRepaint(_ImagemPainter oldDelegate) =>
-      oldDelegate.imagem != imagem || oldDelegate.filtro != filtro;
+      oldDelegate.imagem != imagem;
 }

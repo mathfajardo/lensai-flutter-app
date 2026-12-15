@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lensai/main.dart';
 import 'package:lensai/sessao.dart';
+import 'package:lensai/widgets/scenes.dart';
 
 void main() {
   const demos = [
@@ -16,6 +17,8 @@ void main() {
     'Polarizado',
     'Espessura',
   ];
+
+  setUpAll(carregarCenas);
 
   setUp(() {
     final view =
@@ -67,6 +70,28 @@ void main() {
       );
     });
   }
+
+  testWidgets('menu de baixo troca de demonstração e voltar leva ao menu',
+      (tester) async {
+    await abrirApp(tester);
+    await tester.tap(find.text('Campos'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('AR'));
+    await tester.pumpAndSettle();
+    expect(find.text('Antirreflexo'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+    expect(find.text('Escolha uma demonstração'), findsOneWidget);
+  });
+
+  testWidgets('menu de baixo abre ordens de serviço', (tester) async {
+    await abrirApp(tester);
+    await tester.tap(find.text('Campos'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ordens de serviço'));
+    await tester.pumpAndSettle();
+    expect(find.text('Em breve'), findsOneWidget);
+  });
 
   testWidgets('espessura mostra as duas lentes', (tester) async {
     await abrirApp(tester);

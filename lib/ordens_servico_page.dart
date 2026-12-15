@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'tema.dart';
+import 'widgets/menu_demos.dart';
 
 class OrdensServicoPage extends StatelessWidget {
   const OrdensServicoPage({super.key});
@@ -11,6 +12,7 @@ class OrdensServicoPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: slate50,
       appBar: AppBar(title: const Text('Ordens de serviço')),
+      bottomNavigationBar: const MenuDemos(atual: 'Ordens de serviço'),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

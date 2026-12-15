@@ -32,9 +32,6 @@ class _PhotoPageState extends State<PhotoPage> {
 
   @override
   Widget build(BuildContext context) {
-    final f = 0.6 + 0.6 * _luz;
-    final brilho = ColorFilter.matrix(
-        [f, 0, 0, 0, 0, 0, f, 0, 0, 0, 0, 0, f, 0, 0, 0, 0, 0, 1, 0]);
     final opacidade = _fotossensivel ? _luz * 0.8 : 0.0;
     return DemoScaffold(
       titulo: 'Photo',
@@ -64,11 +61,11 @@ class _PhotoPageState extends State<PhotoPage> {
                   builder: (imagens) {
                     final [nitida, desfocada] = imagens;
                     return LensView(
-                      fora: ImagemView(desfocada, filtro: brilho),
+                      fora: ImagemView(desfocada),
                       dentro: Stack(
                         fit: StackFit.expand,
                         children: [
-                          ImagemView(nitida, filtro: brilho),
+                          ImagemView(nitida),
                           AnimatedContainer(
                             duration: const Duration(milliseconds: 400),
                             color: _cores[_cor]!.withValues(alpha: opacidade),

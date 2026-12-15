@@ -34,7 +34,7 @@ class DigitalPage extends StatelessWidget {
       comCamera: true,
       children: [
         CenaOuFoto(
-          cena: Cena.paisagem,
+          cena: Cena.otica,
           builder: (base, chave) => CenaPronta(
             camadas: {
               'nitida-$chave': base,
