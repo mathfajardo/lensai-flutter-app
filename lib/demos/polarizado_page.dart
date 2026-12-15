@@ -163,7 +163,7 @@ class _OfuscamentoPainter extends CustomPainter {
     } else {
       canvas.drawOval(
         Rect.fromCenter(
-          center: Offset(w * 0.5, h * 0.72),
+          center: pontoDaCena(cena, const Offset(0.66, 0.80), size),
           width: w * 0.5,
           height: h * 0.14,
         ),
@@ -172,7 +172,7 @@ class _OfuscamentoPainter extends CustomPainter {
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 30),
       );
       canvas.drawCircle(
-        Offset(w * 0.82, h * 0.12),
+        pontoDaCena(cena, const Offset(0.77, 0.07), size),
         h * 0.18,
         Paint()
           ..color = Colors.white.withValues(alpha: 0.4)

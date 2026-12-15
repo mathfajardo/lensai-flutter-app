@@ -29,13 +29,13 @@ void main() {
     String? chave;
     await tester.pumpWidget(MaterialApp(
       home: CenaOuFoto(
-        cena: Cena.paisagem,
+        cena: Cena.otica,
         builder: (base, c) {
           chave = c;
           return const SizedBox();
         },
       ),
     ));
-    expect(chave, 'paisagem');
+    expect(chave, 'otica');
   });
 }

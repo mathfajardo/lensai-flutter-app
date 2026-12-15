@@ -1,56 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'demos/adicao_page.dart';
-import 'demos/ar_page.dart';
-import 'demos/campos_page.dart';
-import 'demos/digital_page.dart';
-import 'demos/espessura_page.dart';
-import 'demos/photo_page.dart';
-import 'demos/polarizado_page.dart';
-import 'ordens_servico_page.dart';
 import 'sessao.dart';
 import 'tema.dart';
+import 'widgets/menu_demos.dart';
 import 'widgets/painel_marca.dart';
-
-class _Demo {
-  const _Demo(this.nome, this.descricao, this.icone, this.pagina);
-
-  final String nome;
-  final String descricao;
-  final IconData icone;
-  final Widget pagina;
-}
-
-const _demos = [
-  _Demo(
-    'Campos',
-    'Largura das zonas de visão',
-    Icons.panorama_wide_angle,
-    CamposPage(),
-  ),
-  _Demo(
-    'Adição',
-    'Longe, intermediário e perto',
-    Icons.menu_book,
-    AdicaoPage(),
-  ),
-  _Demo('Digital', 'Convencional x digital', Icons.blur_off, DigitalPage()),
-  _Demo('Photo', 'Lentes fotossensíveis', Icons.wb_sunny_outlined, PhotoPage()),
-  _Demo('AR', 'Tratamentos da lente', Icons.flare, ArPage()),
-  _Demo('Polarizado', 'Fim do ofuscamento', Icons.waves, PolarizadoPage()),
-  _Demo(
-    'Espessura',
-    'Compare índices e graus',
-    Icons.straighten,
-    EspessuraPage(),
-  ),
-  _Demo(
-    'Ordens de serviço',
-    'Em breve',
-    Icons.receipt_long_outlined,
-    OrdensServicoPage(),
-  ),
-];
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.sessao});
@@ -106,7 +59,7 @@ class HomePage extends StatelessWidget {
                       mainAxisSpacing: 20,
                       crossAxisSpacing: 20,
                       childAspectRatio: 0.85,
-                      children: [for (final d in _demos) _Cartao(d)],
+                      children: [for (final d in demos) _Cartao(d)],
                     ),
                   ),
                 ],
@@ -122,7 +75,7 @@ class HomePage extends StatelessWidget {
 class _Cartao extends StatelessWidget {
   const _Cartao(this.demo);
 
-  final _Demo demo;
+  final Demo demo;
 
   @override
   Widget build(BuildContext context) {

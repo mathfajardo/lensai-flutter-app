@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../camera/fonte_camera.dart';
+import 'menu_demos.dart';
 
 class DemoScaffold extends StatelessWidget {
   const DemoScaffold({
@@ -32,6 +33,7 @@ class DemoScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: fundo,
+      bottomNavigationBar: MenuDemos(atual: titulo),
       body: Stack(
         fit: StackFit.expand,
         children: [

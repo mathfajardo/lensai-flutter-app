@@ -7,6 +7,7 @@ import 'home_page.dart';
 import 'login_page.dart';
 import 'sessao.dart';
 import 'tema.dart';
+import 'widgets/scenes.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,6 +16,7 @@ Future<void> main() async {
     DeviceOrientation.landscapeRight,
   ]);
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  await carregarCenas();
   final sessao = Sessao(
     cliente: http.Client(),
     armazenamento: const FlutterSecureStorage(),
